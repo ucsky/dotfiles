@@ -87,11 +87,12 @@
                                                      (expand-file-name "~/.cache/")))))
   (unless (file-directory-p cm-dir)
     (make-directory cm-dir t))
+  ;; TRAMP passes this string through `format-spec', so the ssh tokens
+  ;; must stay escaped as %%r/%%h/%%p (do NOT wrap it in `format').
   (setq tramp-ssh-controlmaster-options
-        (format (concat "-o ControlMaster=auto "
-                        "-o ControlPersist=10m "
-                        "-o ControlPath=%s/%%r@%%h:%%p")
-                cm-dir)))
+        (concat "-o ControlMaster=auto "
+                "-o ControlPersist=10m "
+                "-o ControlPath=" (directory-file-name cm-dir) "/%%r@%%h:%%p")))
 
 ;; Avoid copying huge files over TRAMP by accident
 (setq tramp-copy-size-limit 1000000) ;; ~1MB

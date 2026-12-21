@@ -37,7 +37,7 @@ if ! git ls-tree -r HEAD -- "$FILE_REL" >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! git lfs ls-files | grep -F -q "$FILE_REL"; then
+if ! grep -F -q "$FILE_REL" <<<"$(git lfs ls-files)"; then
   echo "ERROR: '$FILE_REL' is not tracked by Git LFS." 1>&2
   exit 1
 fi
@@ -51,7 +51,7 @@ if ! git show "HEAD:$FILE_REL" | git lfs smudge >"$HEAD_TMP" 2>/dev/null; then
   exit 1
 fi
 
-if file "$FILE_ABS" | grep -qi "text"; then
+if grep -qi "text" <<<"$(file "$FILE_ABS")"; then
   diff -u "$HEAD_TMP" "$FILE_ABS"
 else
   diff <(xxd "$HEAD_TMP") <(xxd "$FILE_ABS")

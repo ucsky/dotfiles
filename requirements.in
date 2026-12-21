@@ -27,14 +27,14 @@ pyflakes==4.1.0
 pylint==4.2.0
 python-lsp-jsonrpc==1.1.2
 python-lsp-server==1.15.0
-pyyaml==6.0.4
+pyyaml==6.0.5
 requests==2.34.2
 rope==1.16.0
 setuptools==84.2.1
 tabulate==0.10.0
 tornado==6.6.2
 typer==0.29.3
-urllib3==2.8.0
-virtualenv==21.17.5
+urllib3==2.8.1
+virtualenv==21.18.1
 yapf==0.43.0
 zipp==4.1.2

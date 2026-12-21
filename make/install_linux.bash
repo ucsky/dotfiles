@@ -30,7 +30,7 @@ grep -qF "$REPO_ROOT/configs/bash/profile" "$HOME/.profile" 2>/dev/null || echo 
 # Always: git global config (via [include])
 ###############################################################################
 touch "$HOME/.gitconfig"
-if ! git config --global --get-all include.path 2>/dev/null | grep -qF "$REPO_ROOT/configs/git/gitconfig"; then
+if ! grep -qF "$REPO_ROOT/configs/git/gitconfig" <<<"$(git config --global --get-all include.path 2>/dev/null)"; then
   git config --global --add include.path "$REPO_ROOT/configs/git/gitconfig"
   echo "INFO: git global config linked via [include]."
 fi

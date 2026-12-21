@@ -11,7 +11,7 @@ SCRIPT="$REPO_ROOT/scripts/bash/docker-checksize.bash"
 "$SCRIPT" help >/dev/null
 
 OUTPUT="$("$SCRIPT" 2>&1 || true)"
-if echo "$OUTPUT" | grep -q "WARNING:"; then
+if grep -q "WARNING:" <<<"$OUTPUT"; then
   echo "Script executed with expected warnings."
 else
   echo "Script executed (no warning)."

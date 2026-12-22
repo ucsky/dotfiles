@@ -7,7 +7,7 @@ anyio==4.16.0
 black==26.12.0
 ipython==9.19.1
 jupyter-lsp==2.3.1
-jupyter-server==2.21.2
+jupyter-server==2.21.3
 jupyter==1.1.1
 jupyterlab-git==0.55.0
 jupyterlab-lsp==5.3.0
@@ -33,7 +33,7 @@ rope==1.16.0
 setuptools==84.2.1
 tabulate==0.10.0
 tornado==6.6.2
-typer==0.29.4
+typer==0.29.5
 urllib3==2.8.1
 virtualenv==21.19.0
 yapf==0.43.0

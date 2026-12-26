@@ -24,7 +24,7 @@ pyarrow==26.0.1
 pycodestyle==2.15.0
 pydocstyle==6.3.0
 pyflakes==4.1.0
-pylint==4.2.0
+pylint==4.2.1
 python-lsp-jsonrpc==1.1.2
 python-lsp-server==1.15.0
 pyyaml==6.0.5
